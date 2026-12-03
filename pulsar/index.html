@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pulsar</title><link rel="icon" href="icon.png"><meta name="robots" content="noindex">
+<style>html,body{margin:0;height:100%;background:#150d29;color:#fff;font-family:Bahnschrift,'Segoe UI',sans-serif}
+main{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
+img{width:120px;height:120px}h1{margin:0;font-size:44px;letter-spacing:.08em;color:#B26BFF}
+a{color:#fff;text-decoration:none;padding:12px 26px;background:#B26BFF;font-weight:700;transform:skewX(-6deg)}
+a.alt{background:none;color:#C9A8FF;padding:0}</style></head>
+<body><main><img src="icon.png" alt=""><h1>PULSAR</h1><a id="open" href="#">Open Pulsar</a><a class="alt" href="https://lowrightx.itch.io/pulsar">Download</a></main>
+<script>
+const SB = 'https://yivrflqderygsyrinjeh.supabase.co', KEY = 'sb_publishable_HLkgZaQOoLBZvY_7-4oMzA_16TVAwYF';
+const q = new URLSearchParams(location.search);
+const go = (u) => { document.getElementById('open').href = u; location.href = u; };
+const room = q.get('join') || '';
+if (/^pulsar-(pub-\d{1,5}|[A-Z0-9]{6})$/.test(room)) go('pulsar://join?room=' + room);
+else if (q.has('play')) {
+  fetch(SB + '/rest/v1/rpc/challenge_now', { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: '{}' })
+    .then((r) => r.json()).then((d) => { const u = d && d[0] && d[0].url; if (/^https:\/\//.test(u || '')) go('pulsar://add?url=' + encodeURIComponent(u)); });
+} else go('pulsar://');
+</script></body></html>
